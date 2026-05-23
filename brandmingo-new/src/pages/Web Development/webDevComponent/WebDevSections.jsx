@@ -8,25 +8,25 @@ const WEBSITE_TYPES = [
     fa: "fa-solid fa-briefcase",
     num: "01",
     title: "Business Website",
-    desc: "Best for service-based businesses to showcase services, portfolio, and contact details.",
+    desc: "A professional website designed to showcase your services, build credibility, and help potential customers understand your offerings with clarity.",
   },
   {
     fa: "fa-solid fa-cart-shopping",
     num: "02",
     title: "E-commerce Website",
-    desc: "Sell products online with payment integration, cart system, and order tracking.",
+    desc: "Sell your products online with a powerful eCommerce platform featuring secure payments, smooth checkout, and seamless order management.",
   },
   {
     fa: "fa-solid fa-palette",
     num: "03",
     title: "Portfolio Website",
-    desc: "Perfect for freelancers, designers, and agencies to showcase their work.",
+    desc: "Showcase your work, projects, and achievements through a visually engaging portfolio that builds trust and attracts new opportunities.",
   },
   {
     fa: "fa-solid fa-gear",
     num: "04",
     title: "Custom Web Applications",
-    desc: "Advanced CRM, booking platforms, dashboards — built specifically for your business.",
+    desc: "Tailor-made web solutions such as dashboards, booking systems, and CRM tools built to streamline operations and scale your business.",
   },
 ];
 
@@ -34,22 +34,22 @@ const TECHNOLOGIES = [
   {
     fa: "fa-brands fa-react",
     title: "React Development",
-    desc: "Fast, modern, and dynamic websites with the power of React.",
+    desc: "Build lightning-fast, interactive, and scalable web applications with modern UI experiences powered by React.",
   },
   {
     fa: "fa-brands fa-shopify",
     title: "Shopify Development",
-    desc: "Best-in-class e-commerce stores that are secure and scalable.",
+    desc: "Create high-converting eCommerce stores with seamless user experience, secure payment integration, and easy management.",
   },
   {
     fa: "fa-brands fa-wordpress",
     title: "WordPress Development",
-    desc: "Flexible and SEO-friendly websites with powerful customization.",
+    desc: "Develop flexible and SEO-friendly websites with powerful customization options tailored to your business needs.",
   },
   {
     fa: "fa-brands fa-php",
     title: "PHP Development",
-    desc: "Robust backend solutions and custom applications for your business.",
+    desc: "Robust backend development for custom web applications, ensuring performance, security, and scalability.",
   },
 ];
 
@@ -58,31 +58,31 @@ const PROCESS_STEPS = [
     num: "01",
     fa: "fa-solid fa-magnifying-glass-chart",
     title: "Understanding Your Business",
-    desc: "We study your goals, target audiences, and competitors before writing a single line of code.",
+    desc: "We dive deep into your business goals, target audience, and market landscape to build a strong strategic foundation before development begins.",
   },
   {
     num: "02",
     fa: "fa-solid fa-file-lines",
-    title: "Planning & Structure",
-    desc: "We decide pages, layout, and user flow — everything mapped out clearly before design begins.",
+    title: " Planning & Structure",
+    desc: "We map out the complete website architecture, user flow, and content structure to ensure a smooth and intuitive user experience.",
   },
   {
     num: "03",
     fa: "fa-solid fa-pen-ruler",
     title: "UI/UX Design",
-    desc: "Clean, modern, and easy-to-use design that reflects your brand and builds trust instantly.",
+    desc: "We create visually engaging, user-focused designs that reflect your brand identity and are optimized for usability and conversions.",
   },
   {
     num: "04",
     fa: "fa-solid fa-code",
     title: "Development",
-    desc: "Fast, secure, and fully responsive coding using the right technology for your business.",
+    desc: "Using modern technologies, we build fast, secure, and fully responsive websites tailored to your business requirements.",
   },
   {
     num: "05",
     fa: "fa-solid fa-rocket",
     title: "Testing & Launch",
-    desc: "We make sure everything works perfectly across all devices before going live.",
+    desc: "We rigorously test your website across devices and browsers to ensure flawless performance before a smooth and successful launch.",
   },
 ];
 
@@ -113,12 +113,15 @@ const WebDevTypes = () => {
         <div className="wds-types-grid">
           {/* Left */}
           <div className="wds-types-left">
-            <div className="wds-section-label">WHAT WE BUILD</div>
-            <h3 className="wds-types-heading">Types of Websites We Develop</h3>
+            <div className="wds-section-label">What We Build</div>
+            <h3 className="wds-types-heading">
+              Website Solutions Tailored to Your Business Needs
+            </h3>
             <p className="wds-types-desc">
-              Not every business needs the same type of website — and that's
-              where most people go wrong. We analyze your goals first, then
-              recommend the right solution for you.
+              Every business has different goals and your website should reflect
+              that. We don’t believe in one-size-fits-all solutions. Instead, we
+              understand your requirements and build the right type of website
+              that aligns with your growth strategy, audience, and industry.
             </p>
 
             {/* Decorative dot grid + arc */}
@@ -234,11 +237,15 @@ const WebDevTech = () => {
             <div className="wds-section-label">
               BUILT WITH MODERN TECHNOLOGIES
             </div>
-            <h3 className="wdt-heading">Technologies We Use</h3>
+            <h3 className="wdt-heading">
+              Technologies That Power High-Performance Websites
+            </h3>
             <p className="wdt-desc">
-              We don't use outdated methods. We use tools that are fast,
-              scalable, and future-ready. Each technology is chosen based on
-              your business goal — not randomly.
+              We leverage modern, scalable, and performance-driven technologies
+              to build websites that are fast, secure, and future-ready. Every
+              technology we use is carefully selected based on your business
+              requirements to ensure maximum efficiency, flexibility, and
+              long-term growth.
             </p>
           </div>
 
@@ -270,7 +277,7 @@ const WebDevTech = () => {
 /* ══════════════════════════════════════════
    SECTION 3 — Web Development Process
 ══════════════════════════════════════════ */
-const WebDevProcess = () => {
+const WebDevProcess = ({ openPopup }) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -295,11 +302,12 @@ const WebDevProcess = () => {
           {/* Left */}
           <div className="wdp-left">
             <div className="wds-section-label">OUR WORKFLOW</div>
-            <h3 className="wdp-heading">Our Web Development Process</h3>
+            <h3 className="wdp-heading">Our Proven Web Development Process</h3>
             <p className="wdp-desc">
-              A good website is never built randomly. We follow a clear, proven
-              process that ensures your project is delivered on time, on brief,
-              and built to perform.
+              A successful website is built on strategy, not guesswork. Our
+              step-by-step web development process ensures every project is
+              delivered with clarity, precision, and performance in mind — from
+              initial planning to final launch.
             </p>
 
             {/* CTA box */}
@@ -309,10 +317,17 @@ const WebDevProcess = () => {
               </div>
               <div className="wdp-cta-text">
                 <h4>Have a project in mind?</h4>
-                <p>Let's build something amazing together.</p>
-                <a href="#contact" className="wdp-cta-btn">
+                <p>
+                  Let’s turn your ideas into a powerful digital experience that
+                  delivers real results.
+                </p>
+                <button
+                  className="wdp-cta-btn"
+                  onClick={openPopup}
+                  type="button"
+                >
                   Let's Talk <i className="fa-solid fa-arrow-right" />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -345,11 +360,11 @@ const WebDevProcess = () => {
 /* ══════════════════════════════════════════
    DEFAULT EXPORT — all three sections
 ══════════════════════════════════════════ */
-const WebDevSections = () => (
+const WebDevSections = ({ openPopup }) => (
   <>
     <WebDevTypes />
     <WebDevTech />
-    <WebDevProcess />
+    <WebDevProcess openPopup={openPopup} />
   </>
 );
 

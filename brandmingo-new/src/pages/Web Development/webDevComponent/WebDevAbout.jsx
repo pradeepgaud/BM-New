@@ -22,28 +22,28 @@ const NAV = [
 const REASONS = [
   {
     fa: "fa-solid fa-shield-halved",
-    title: "Build Trust Instantly",
-    desc: "Create credibility and gain customer confidence.",
+    title: "Establish Instant Credibility",
+    desc: "Build a strong first impression with a professional online presence that makes your business look trustworthy and reliable from the first visit.",
   },
   {
     fa: "fa-solid fa-desktop",
-    title: "Show Your Services Clearly",
-    desc: "Present what you do in a professional way.",
+    title: "Present Your Offer Clearly",
+    desc: "Showcase your services, products, and value in a structured and visually engaging way that helps customers understand exactly what you offer.",
   },
   {
     fa: "fa-solid fa-users",
-    title: "Generate Leads 24/7",
-    desc: "Attract and capture potential customers around the clock.",
+    title: "Capture Opportunities 24/7",
+    desc: "Your website works around the clock—collecting leads, inquiries, and potential customers even when your business is offline.",
   },
   {
     fa: "fa-solid fa-chart-line",
-    title: "Rank on Google (SEO)",
-    desc: "Get found by people searching for your services online.",
+    title: "Get Discovered on Search Engines",
+    desc: "An SEO-optimized website helps your business appear when people are actively searching for your services online.",
   },
   {
     fa: "fa-solid fa-crown",
-    title: "Compete with Bigger Brands",
-    desc: "Stand out and grow your market share with confidence.",
+    title: "Compete in a Digital-First Market",
+    desc: "Stand strong against competitors by creating a powerful online presence that attracts, engages, and converts your audience.",
   },
 ];
 
@@ -168,11 +168,14 @@ const WebDevAbout = () => {
               Have a project in mind? Let's turn your ideas into powerful
               digital solutions.
             </p>
-            <div className="wda-ring">
+            <a href="tel:+919990613140" className="wda-ring">
               <i className="fa-solid fa-phone" />
-            </div>
+            </a>
+
             <small className="wda-expert-label">Talk to an expert</small>
-            <strong className="wda-phone">+91 99906 13140</strong>
+            <a href="tel:+919990613140" className="wda-phone">
+              +91 99906 13140
+            </a>
             <small className="wda-expert-label wda-timing">
               Mon – Sat | 10:00 AM – 7:00 PM
             </small>
@@ -220,11 +223,11 @@ const WebDevAbout = () => {
               <div className="wda-hero-txt">
                 <div className="wda-hero-badge">
                   <i className="fa-solid fa-laptop-code" />
-                  About Web Dev
+                  About Web Development
                 </div>
                 <h2>
-                  Building Digital Experiences That{" "}
-                  <span>Drive Business Forward.</span>
+                  Creating Powerful Digital Foundations{" "}
+                  <span> for Modern Businesses</span>
                 </h2>
               </div>
             </div>
@@ -236,23 +239,33 @@ const WebDevAbout = () => {
               <i className="fa-solid fa-circle" />
               Introduction
             </div>
-            <h2 className="wda-h1">What is Web Development?</h2>
+            <h2 className="wda-h1">
+              Understanding the Power of Web Development
+            </h2>
             <p className="wda-p">
-              Web development is the process of creating a website that runs on
-              the internet. It can be as simple as an informational website or
-              as advanced as an e-commerce store, CRM system, or custom web
-              application.
+              Web development is the backbone of your online presence. It
+              involves crafting websites and web applications that are not only
+              visually appealing but also technically strong, fast, and
+              user-focused. From business websites to advanced digital
+              platforms, modern web development ensures seamless functionality,
+              performance, and scalability.
               <br />
-              <br />A website is your digital office, your sales system, and
-              your brand identity working 24/7. If your business is not properly
-              represented online, you are already missing opportunities.
+              <br />
+              In today’s digital-first world, your website plays a critical role
+              in how your brand is perceived. It acts as your 24/7 growth
+              engine—helping you generate leads, build credibility, and deliver
+              a consistent user experience. A strategically developed website
+              gives your business a competitive edge and turns your online
+              presence into a revenue-driving asset.
             </p>
 
             <div className="wda-lbl" style={{ marginTop: "40px" }}>
               <i className="fa-solid fa-circle" />
               Strategy
             </div>
-            <h3 className="wda-h2">Why Does Your Business Need a Website?</h3>
+            <h3 className="wda-h2">
+              Why Your Business Can’t Afford to Ignore a Website
+            </h3>
 
             <div className="wda-reasons">
               {REASONS.map((r, i) => (
@@ -279,7 +292,8 @@ const WebDevAbout = () => {
                 <i className="fa-solid fa-quote-right" />
               </div>
               <span>
-                So it's not optional anymore — <em>It's essential.</em>
+                A website is no longer a choice — it’s a critical part of your—{" "}
+                <em>business growth strategy.</em>
               </span>
             </div>
 
@@ -295,8 +309,9 @@ const WebDevAbout = () => {
                     <i className="fa-solid fa-laptop-code" />
                   </div>
                   <p>
-                    Modern, fast, and responsive websites built for maximum
-                    performance and business growth.
+                    Modern, fast-loading, and fully responsive websites designed
+                    to deliver seamless user experiences and maximize business
+                    performance.
                   </p>
                   <a href="#contact" className="wda-img-card-arrow">
                     <i className="fa-solid fa-arrow-right" />
@@ -314,8 +329,9 @@ const WebDevAbout = () => {
                     <i className="fa-solid fa-cart-shopping" />
                   </div>
                   <p>
-                    Custom e-commerce and web applications designed to convert
-                    visitors into paying customers.
+                    Custom-built platforms and eCommerce solutions focused on
+                    increasing engagement, improving conversions, and driving
+                    consistent revenue.
                   </p>
                   <a href="#contact" className="wda-img-card-arrow">
                     <i className="fa-solid fa-arrow-right" />

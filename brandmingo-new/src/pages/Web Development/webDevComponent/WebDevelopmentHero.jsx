@@ -1,26 +1,26 @@
 import React, { useEffect } from "react";
-
-const WebDevelopmentHero = () => {
+import { Link } from "react-router-dom";
+const WebDevelopmentHero = ({ openPopup }) => {
   const features = [
     {
       icon: "fas fa-bolt",
       title: "Lightning Fast",
-      desc: "Optimized for speed to deliver the best performance.",
+      desc: "Optimized for speed using modern technologies to ensure faster load times, smooth performance, and better user experience.",
     },
     {
       icon: "fas fa-mobile-alt",
       title: "100% Responsive",
-      desc: "Perfect experience across all devices and screens.",
+      desc: "Fully responsive websites that deliver seamless performance across mobile, tablet, and desktop devices.",
     },
     {
       icon: "fas fa-search",
       title: "SEO Optimized",
-      desc: "Clean code and structure for better search rankings.",
+      desc: "Built with clean code structure and SEO best practices to help your website rank higher and perform better on search engines.",
     },
     {
       icon: "fas fa-shield-alt",
       title: "Secure & Scalable",
-      desc: "Built with security and scalability to grow with your business.",
+      desc: "Developed with strong security standards and scalable architecture to support your business growth without limitations.",
     },
   ];
 
@@ -690,22 +690,27 @@ const WebDevelopmentHero = () => {
               </h3>
 
               <p className="wd-description">
-                We don't just build websites — we create fast, secure, and
-                high-performing digital experiences that attract, engage, and
-                convert your visitors into loyal customers.
+                We don’t just build websites — we engineer fast, secure, and
+                high-performing digital experiences that attract the right
+                audience, boost engagement, and convert visitors into customers.
+                Our custom web development solutions are designed to deliver
+                measurable growth for your business.
               </p>
 
               <div className="wd-btn-group">
-                <a href="#contact" className="wd-btn-primary">
+                <button
+                  className="wd-btn-primary"
+                  onClick={openPopup}
+                  type="button"
+                >
                   <i className="fas fa-rocket" /> Start Your Project
-                </a>
-                <a href="#portfolio" className="wd-btn-secondary">
+                </button>
+                <Link to="/portfolio" className="wd-btn-secondary">
                   <span className="wd-play-icon">
-                    {/* CHANGE 2: fa-eye instead of fa-play */}
                     <i className="fas fa-eye" />
                   </span>
                   View Our Work
-                </a>
+                </Link>
               </div>
             </div>
 

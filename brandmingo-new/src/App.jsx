@@ -55,7 +55,9 @@ const BlogDetails = lazy(() => import("./pages/Blogs/BlogDetails/BlogDetails"));
 
 const About = lazy(() => import("./pages/About/About"));
 
-const Portfolio = lazy(() => import("./pages/portfolio/portfolio.jsx"));
+const PortfolioPage = lazy(
+  () => import("./pages/PortfolioPage/PortfolioPage.jsx"),
+);
 
 const Blogs = lazy(() => import("./pages/Blogs/Blogs"));
 
@@ -284,8 +286,7 @@ function AppContent({ showLoader, isPopupOpen, openPopup, closePopup }) {
           <Route path="/" element={<NewHome openPopup={openPopup} />} />
 
           <Route path="/about" element={<About openPopup={openPopup} />} />
-
-          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
 
           <Route path="/blogs" element={<Blogs />} />
 
@@ -295,7 +296,10 @@ function AppContent({ showLoader, isPopupOpen, openPopup, closePopup }) {
 
           <Route path="/contact-us" element={<ContactUs />} />
 
-          <Route path="/web-development-new" element={<WebDevelopmentNew />} />
+          <Route
+            path="/web-development-new"
+            element={<WebDevelopmentNew openPopup={openPopup} />}
+          />
 
           <Route path="/ads-and-campaigns" element={<AdsAndCampaigns />} />
           <Route

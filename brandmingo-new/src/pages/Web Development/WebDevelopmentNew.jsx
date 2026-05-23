@@ -4,11 +4,11 @@ import WebDevAbout from "./webDevComponent/WebDevAbout";
 import WebDevServices from "./webDevComponent/WebDevSections";
 import WebDevExtra from "./webDevComponent/WebDevExtra";
 
-const WebDevelopmentNew = () => {
+const WebDevelopmentNew = ({ openPopup }) => {
   return (
     <div className="page-wrapper">
       {/* HERO */}
-      <WebDevelopmentHero />
+      <WebDevelopmentHero openPopup={openPopup} />
 
       {/* MAIN */}
       <section
@@ -22,7 +22,7 @@ const WebDevelopmentNew = () => {
                 <div className="services-details__content">
                   {/* S1 */}
                   <WebDevAbout />
-                  <WebDevServices />
+                  <WebDevServices openPopup={openPopup} />
                   <WebDevExtra />
                 </div>
               </div>

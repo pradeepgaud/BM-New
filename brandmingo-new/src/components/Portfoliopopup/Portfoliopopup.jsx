@@ -1,65 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./PortfolioPopup.css";
 
-/* ─── default demo data (remove in production) ──────────────────── */
-const DEMO_PROJECT = {
-  name: "The Adwaith",
-  category: "Luxury Real Estate",
-  description:
-    "A performance-focused digital marketing campaign that generated 300% more high-quality leads and improved conversions by 75% within 6 months.",
-  preview: "#",
-  caseStudy: "/case-study/adwaith",
-  images: [
-    "https://picsum.photos/800/1000?sig=5",
-    "https://picsum.photos/800/1000?sig=6",
-    "https://picsum.photos/800/1000?sig=7",
-    "https://picsum.photos/800/1000?sig=8",
-    "https://picsum.photos/800/1000?sig=9",
-    "https://picsum.photos/800/1000?sig=10",
-    "https://picsum.photos/800/1000?sig=11",
-    "https://picsum.photos/800/1000?sig=12",
-  ],
-  impact: {
-    value: "300%",
-    label: "Increase in high-quality leads",
-  },
-  meta: {
-    client: "The Adwaith",
-    services: "Performance Marketing, Google Ads",
-    industry: "Luxury Real Estate",
-    team: "4 Specialists",
-    duration: "May 2023 – Nov 2023",
-    tools: ["Google Ads", "Google Analytics", "Looker Studio", "Hotjar"],
-  },
-  results: [
-    {
-      faIcon: "fa-bullseye",
-      value: "300%",
-      label: "Increase in",
-      bold: "High-Quality Leads",
-    },
-    {
-      faIcon: "fa-arrow-trend-up",
-      value: "75%",
-      label: "Improvement in",
-      bold: "Conversions",
-    },
-    {
-      faIcon: "fa-users",
-      value: "40%",
-      label: "Reduction in Cost",
-      bold: "per Lead",
-    },
-    {
-      faIcon: "fa-pen-ruler",
-      value: "2.8x",
-      label: "Increase in",
-      bold: "ROI",
-    },
-  ],
-};
-
-/* meta row config */
+/* ─── meta row config — order controls display order ─────────────── */
 const META_ROWS = [
   { key: "client", label: "Client", faIcon: "fa-user" },
   { key: "services", label: "Services", faIcon: "fa-briefcase" },
@@ -69,17 +11,20 @@ const META_ROWS = [
   { key: "tools", label: "Tools Used", faIcon: "fa-screwdriver-wrench" },
 ];
 
-/* ─────────────────────────────────────────────────────────────────
-   MAIN COMPONENT
-   ───────────────────────────────────────────────────────────────── */
-const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
+/* ═══════════════════════════════════════════════════════════════════
+   PORTFOLIOPOPUP
+   Props:
+     project  — one item from projects.js  (required)
+     onClose  — function to close the popup (required)
+   ═══════════════════════════════════════════════════════════════════ */
+const PortfolioPopup = ({ project, onClose }) => {
   const [activeImg, setActiveImg] = useState(0);
   const [imgFading, setImgFading] = useState(false);
   const thumbsRef = useRef(null);
   const THUMB_VISIBLE = 4;
   const totalImgs = project.images.length;
 
-  /* Lock body scroll while open */
+  /* ── Lock body scroll while popup is open ── */
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -88,7 +33,12 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
     };
   }, []);
 
-  /* Keyboard navigation */
+  /* ── Reset to first image whenever a different project opens ── */
+  useEffect(() => {
+    setActiveImg(0);
+  }, [project]);
+
+  /* ── Keyboard: Esc closes, arrows navigate ── */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose?.();
@@ -97,9 +47,9 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }); // intentionally no deps — goNext/goPrev always fresh
 
-  /* Fade-swap image */
+  /* ── Fade-swap active image ── */
   const changeImg = useCallback(
     (idx) => {
       if (idx === activeImg) return;
@@ -115,7 +65,7 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
   const goNext = () => changeImg((activeImg + 1) % totalImgs);
   const goPrev = () => changeImg((activeImg - 1 + totalImgs) % totalImgs);
 
-  /* Scroll thumb strip */
+  /* ── Scroll thumb strip (mobile: horizontal, desktop: vertical) ── */
   const scrollThumbs = () => {
     if (!thumbsRef.current) return;
     const isMobile = window.innerWidth <= 540;
@@ -129,8 +79,9 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.name} details`}
+      aria-label={`${project.title} details`}
     >
+      {/* stopPropagation prevents overlay-click from firing inside modal */}
       <div className="ppop-modal" onClick={(e) => e.stopPropagation()}>
         {/* ── Close button ── */}
         <button
@@ -142,7 +93,7 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
         </button>
 
         {/* ═══════════════════════════════════════════
-            TOP ROW  —  Gallery  |  Info
+            TOP ROW  —  Gallery (left)  |  Info (right)
             ═══════════════════════════════════════════ */}
         <div className="ppop-top">
           {/* ── GALLERY ── */}
@@ -162,13 +113,14 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
                 >
                   <img
                     src={img}
-                    alt={`${project.name} – view ${idx + 1}`}
+                    alt={`${project.title} – view ${idx + 1}`}
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
               ))}
 
+              {/* "See more" scroll trigger — shows only when thumbs overflow */}
               {totalImgs > THUMB_VISIBLE && (
                 <div
                   className="ppop-thumb-more"
@@ -185,16 +137,16 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
               )}
             </div>
 
-            {/* Main image area */}
+            {/* Main image */}
             <div className="ppop-main-img">
               <img
                 src={project.images[activeImg]}
-                alt={`${project.name} – main view`}
+                alt={`${project.title} – main view`}
                 className={imgFading ? "is-loading" : ""}
                 decoding="async"
               />
 
-              {/* Prev / Next */}
+              {/* Prev / Next arrows */}
               <div className="ppop-img-nav">
                 <button
                   className="ppop-nav-btn"
@@ -239,6 +191,7 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
               )}
             </div>
           </div>
+          {/* /GALLERY */}
 
           {/* ── INFO PANEL ── */}
           <div className="ppop-info">
@@ -250,26 +203,28 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
               {project.category}
             </div>
 
-            {/* Title */}
-            <h3 className="ppop-title">{project.name}</h3>
+            {/* Title — uses project.title (not .name) */}
+            <h3 className="ppop-title">{project.title}</h3>
 
             {/* Description */}
             <p className="ppop-desc">{project.description}</p>
 
             {/* CTA Buttons */}
             <div className="ppop-btns">
-              <a
-                href={project.preview}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="ppop-btn-live"
-              >
-                Live Preview
-                <i
-                  className="fa-solid fa-arrow-up-right-from-square"
-                  aria-hidden="true"
-                />
-              </a>
+              {project.preview && (
+                <a
+                  href={project.preview}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="ppop-btn-live"
+                >
+                  Live Preview
+                  <i
+                    className="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
               {project.caseStudy && (
                 <a href={project.caseStudy} className="ppop-btn-case">
                   Case Study
@@ -297,6 +252,7 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
                         </span>
                         {label}
                       </div>
+
                       {key === "tools" ? (
                         <div className="ppop-tools">
                           {Array.isArray(val) &&
@@ -315,10 +271,12 @@ const PortfolioPopup = ({ project = DEMO_PROJECT, onClose }) => {
               </div>
             )}
           </div>
+          {/* /INFO PANEL */}
         </div>
+        {/* /TOP ROW */}
 
         {/* ═══════════════════════════════════════════
-            BOTTOM  —  Key Results
+            BOTTOM  —  Key Results bar
             ═══════════════════════════════════════════ */}
         {project.results && project.results.length > 0 && (
           <div className="ppop-results">

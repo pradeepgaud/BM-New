@@ -9,42 +9,42 @@ const DIFF_FEATURES = [
   {
     fa: "fa-solid fa-mobile-screen",
     title: "Mobile Responsive",
-    desc: "Flawless experience across all devices.",
+    desc: "Deliver a seamless and consistent experience across all screen sizes, ensuring your website performs perfectly on mobile, tablet, and desktop.",
   },
   {
     fa: "fa-solid fa-magnifying-glass",
     title: "SEO Optimized",
-    desc: "Built with best SEO practices to rank higher.",
+    desc: "Structured with clean code, fast loading speed, and SEO best practices to improve visibility and rankings on search engines.",
   },
   {
     fa: "fa-solid fa-bolt",
-    title: "Fast Loading",
-    desc: "Speed-optimised websites that keep users engaged.",
+    title: "High Performance",
+    desc: "Optimized for speed and efficiency to reduce load times, improve engagement, and enhance overall user experience.",
   },
   {
     fa: "fa-solid fa-bullseye",
     title: "Conversion Focused",
-    desc: "Designed to turn visitors into loyal customers.",
+    desc: "Strategically designed layouts and user journeys that guide visitors toward taking action — turning traffic into real customers.",
   },
   {
     fa: "fa-solid fa-sliders",
     title: "Easy to Manage",
-    desc: "User-friendly dashboards that save you time.",
+    desc: "User-friendly backend systems that allow you to update content, manage data, and control your website without technical complexity.",
   },
 ];
 
 const ECOM_ALLOWS = [
-  "Sell 24/7",
-  "Accept online payments",
-  "Manage orders easily",
-  "Reach customers beyond your city",
+  "Sell your products 24/7 without interruptions",
+  " Accept secure online payments instantly",
+  "Manage orders, inventory, and customers efficiently",
+  "Expand your reach beyond your local market",
 ];
 
 const ECOM_PROVIDES = [
-  "Shopify store setup",
-  "Payment gateway integration",
-  "Product & inventory management",
-  "Conversion-focused design",
+  "Complete Shopify or custom store setup",
+  "Secure payment gateway integration",
+  "Product, inventory, and order management systems",
+  "Conversion-focused UI/UX design for higher sales",
 ];
 
 const PLATFORMS = [
@@ -52,48 +52,48 @@ const PLATFORMS = [
     fa: "fa-brands fa-shopify",
     title: "Shopify",
     sub: "BEST FOR",
-    desc: "Product-based businesses",
+    desc: "Product-based businesses & online stores",
   },
   {
     fa: "fa-brands fa-wordpress",
     title: "WordPress",
     sub: "BEST FOR",
-    desc: "Services, blogs & SEO",
+    desc: "Service-based websites, blogs, and SEO-focused businesses",
   },
   {
     fa: "fa-brands fa-react",
     title: "React",
     sub: "BEST FOR",
-    desc: "Speed & advanced UI",
+    desc: "High-performance websites & advanced user interfaces",
   },
   {
     fa: "fa-solid fa-code",
     title: "Custom Dev",
     sub: "BEST FOR",
-    desc: "Unique business needs",
+    desc: " Unique business models & advanced functionality",
   },
 ];
 
 const FAQS = [
   {
     fa: "fa-solid fa-circle-question",
-    q: "What types of websites do you develop?",
-    a: "We develop business websites, e-commerce stores, portfolio sites, custom web applications, CRM systems, and more — tailored to your specific business goals.",
+    q: " What types of websites do you develop?",
+    a: "We develop a wide range of websites including business websites, eCommerce stores, portfolio websites, landing pages, and custom web applications. Each solution is tailored to your specific business goals and audience.",
   },
   {
     fa: "fa-solid fa-layer-group",
-    q: "Which platform is best for my business — Shopify, WordPress, or React?",
-    a: "It depends on your goals. Shopify is ideal for product-based stores, WordPress for blogs and services, and React for high-performance custom applications. We help you choose wisely.",
+    q: " Which platform is best for my business Shopify, WordPress, or React?",
+    a: "The right platform depends on your business needs. Shopify is ideal for eCommerce, WordPress works best for service-based and content-driven websites, and React is perfect for high-performance, custom web applications. We guide you in choosing the most suitable platform.",
   },
   {
     fa: "fa-solid fa-mobile-screen",
     q: "Will my website be mobile-friendly and SEO optimized?",
-    a: "Absolutely. Every website we build is fully responsive and built with SEO best practices — fast load times, clean code, and proper structure to rank on Google.",
+    a: "Yes, all our websites are fully responsive and built using SEO best practices. We ensure fast loading speed, clean code structure, and proper optimization to improve your search engine visibility.",
   },
   {
     fa: "fa-solid fa-gear",
-    q: "What is your web development process?",
-    a: "We follow a 5-step process: Understanding your business → Planning & structure → UI/UX design → Development → Testing & launch. Every step is transparent and collaborative.",
+    q: " What is your web development process?",
+    a: "Our process includes understanding your business, planning the structure, designing UI/UX, development, testing, and final launch. This ensures your website is delivered with high performance, usability, and quality.",
   },
 ];
 
@@ -130,12 +130,15 @@ const WebDevDiff = () => {
           <div className="wde-left">
             <div className="wds-section-label">OUR PROMISE</div>
             <h3 className="wde-heading">
-              What Makes Our Websites <span>Different?</span>
+              What Sets Our
+              <span> Websites Apart</span>
             </h3>
             <p className="wde-desc">
-              Most websites look good — but don't perform. We focus on
-              performance. Our websites are built to drive real results for your
-              business, not just win design awards.
+              Most websites look good but fail to deliver results. We focus on
+              building performance-driven websites that not only represent your
+              brand but actively contribute to your business growth. Every
+              element is designed with purpose, strategy, and user behavior in
+              mind.
             </p>
             <div className="wde-gradient-bar" />
           </div>
@@ -165,8 +168,8 @@ const WebDevDiff = () => {
                 <i className="fa-solid fa-rocket" />
               </div>
               <p>
-                A website should <em>generate business</em>, not just look
-                attractive.
+                A website should do more than exist conversions,
+                <em> it should actively drive leads,</em> and business growth.
               </p>
             </div>
           </div>
@@ -187,15 +190,16 @@ const WebDevEcom = () => {
         <div className="wdec-grid">
           {/* Left */}
           <div className="wdec-left">
-            <div className="wds-section-label">GROW YOUR BUSINESS</div>
+            <div className="wds-section-label">Grow Your Business</div>
             <h3 className="wdec-heading">
-              Do You Need an <span>E-commerce Website?</span>
+              Ready to Take Your Business <span>Online with E-commerce?</span>
             </h3>
             <div className="wdec-divider" />
             <p className="wdec-desc">
-              If you are selling products and still not online — you are
-              limiting your growth. An e-commerce website works 24/7, reaching
-              customers even while you sleep.
+              If you're still relying only on offline sales, you're missing out
+              on massive growth opportunities. An eCommerce website allows you
+              to sell your products anytime, reach a wider audience, and scale
+              your business without limitations.
             </p>
           </div>
 
@@ -209,7 +213,7 @@ const WebDevEcom = () => {
                 <i className="fa-solid fa-cart-shopping" />
               </div>
               <h4>
-                An E-commerce Website <span>Allows You To:</span>
+                An E-commerce Website <span>You Can:</span>
               </h4>
               <ul className="wdec-list">
                 {ECOM_ALLOWS.map((item, i) => (
@@ -228,7 +232,7 @@ const WebDevEcom = () => {
               <div className="wdec-card-icon">
                 <i className="fa-solid fa-gift" />
               </div>
-              <h4>We Provide:</h4>
+              <h4>What We Deliver:</h4>
               <ul className="wdec-list wdec-list--dot">
                 {ECOM_PROVIDES.map((item, i) => (
                   <li key={i}>
@@ -258,14 +262,17 @@ const WebDevPlatform = () => {
         <div className="wdpl-grid">
           {/* Left */}
           <div className="wdpl-left">
-            <div className="wds-section-label">CHOOSE WHAT'S RIGHT</div>
+            <div className="wds-section-label">Choose What’s Right</div>
             <h3 className="wdpl-heading">
-              Which Platform is <span>Best</span> for You?
+              Which Platform is
+              <span> Right</span> for Your Business?
             </h3>
             <p className="wdpl-desc">
-              This is where most people get confused. Every platform has a
-              purpose — and choosing the wrong one wastes time and money. Let's
-              simplify it for you.
+              Choosing the right platform is crucial for your website’s
+              performance and long-term growth. Each platform serves a different
+              purpose — and selecting the wrong one can cost time, money, and
+              opportunities. We help you make the right decision based on your
+              business goals, scalability needs, and budget.
             </p>
           </div>
 
@@ -306,9 +313,8 @@ const WebDevPlatform = () => {
                 <i className="fa-solid fa-lightbulb" />
               </div>
               <p>
-                The right platform depends on your goal — and we help you choose
-                wisely so you invest your money in the right direction from day
-                one.
+                Tailor-made solutions built specifically for your requirements,
+                offering complete flexibility, control, and scalability.
               </p>
             </div>
           </div>
